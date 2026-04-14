@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  /* Definición del tema premium CSS-first (Tailwind v4) */
+  --color-background: #09090b; /* Zinc-950 */
+  --color-foreground: #fafafa; /* Zinc-50 */
+  --color-accent: #8b5cf6;     /* Violet-500 */
+  --color-accent-foreground: #ffffff;
+
+  /* Micro-animaciones */
+  --animate-fade-in: fadeIn 0.5s ease-out;
+  --animate-slide-up: slideUp 0.3s ease-out;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes slideUp {
+    0% { transform: translateY(10px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+}
+
+@layer base {
+  body {
+    /** 
+     * En Tailwind v4, las clases definidas en @theme 
+     * se inyectan automáticamente como utilidades. 
+     */
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+    user-select: none;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-zinc-900/50 backdrop-blur-md border border-white/10;
+  }
+  
+  .btn-accent {
+    @apply bg-accent text-accent-foreground px-4 py-2 rounded-lg hover:bg-accent/80 transition-all active:scale-95 flex items-center gap-2;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}

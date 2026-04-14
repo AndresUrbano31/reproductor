@@ -1,0 +1,8 @@
+node_modules/
+dist/
+music_player.db
+music_player.db-shm
+music_player.db-wal
+*.db
+*.db-shm
+*.db-wal
